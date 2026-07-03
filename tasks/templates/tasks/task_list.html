@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ titulo }} - Gestión de Tareas{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>{{ titulo }}</h2>
+    <a href="{% url 'tasks:task_create' %}" class="btn btn-primary">Create Task</a>
+</div>
+
+{% if tasks %}
+    <div class="row row-cols-1 row-cols-md-2 g-3">
+        {% for task in tasks %}
+            <div class="col">
+                <div class="card h-100 {% if task.important %}border-warning{% endif %}">
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            <a href="{% url 'tasks:task_detail' task.pk %}" class="text-decoration-none">{{ task.title }}</a>
+                            {% if task.important %}<span class="badge bg-warning text-dark">Importante</span>{% endif %}
+                        </h5>
+                        <p class="card-text">{{ task.description }}</p>
+                        <p class="card-text"><small class="text-muted">Creada el {{ task.created_at|date:"d/m/Y H:i" }}</small></p>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <p class="text-muted">No hay tareas para mostrar.</p>
+{% endif %}
+{% endblock %}

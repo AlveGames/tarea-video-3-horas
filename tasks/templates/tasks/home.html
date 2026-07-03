@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block title %}Inicio - Gestión de Tareas{% endblock %}
+
+{% block content %}
+<div class="p-5 mb-4 bg-body-tertiary rounded-3">
+    <h1 class="display-5 fw-bold">Gestión de Tareas</h1>
+    <p class="col-md-8 fs-4">
+        Organiza tus pendientes en un solo lugar: crea tareas, márcalas como importantes,
+        complétalas cuando termines y consulta tu historial. Cada usuario tiene su propia
+        lista de tareas privada.
+    </p>
+    {% if not user.is_authenticated %}
+        <a href="{% url 'tasks:signup' %}" class="btn btn-primary btn-lg me-2">Signup</a>
+        <a href="{% url 'tasks:login' %}" class="btn btn-outline-secondary btn-lg">Signin</a>
+    {% else %}
+        <a href="{% url 'tasks:tasks_pending' %}" class="btn btn-primary btn-lg">Ver mis tareas</a>
+    {% endif %}
+</div>
+{% endblock %}

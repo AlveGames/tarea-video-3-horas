@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ titulo }} - Gestión de Tareas{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">{{ titulo }}</h2>
+<form method="post" novalidate>
+    {% csrf_token %}
+    <div class="mb-3">
+        <label class="form-label" for="{{ form.title.id_for_label }}">Título</label>
+        {{ form.title }}
+        {% for error in form.title.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+    </div>
+    <div class="mb-3">
+        <label class="form-label" for="{{ form.description.id_for_label }}">Descripción</label>
+        {{ form.description }}
+        {% for error in form.description.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+    </div>
+    <div class="form-check mb-3">
+        {{ form.important }}
+        <label class="form-check-label" for="{{ form.important.id_for_label }}">Importante</label>
+    </div>
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a href="{% url 'tasks:tasks_pending' %}" class="btn btn-outline-secondary">Cancelar</a>
+</form>
+{% endblock %}

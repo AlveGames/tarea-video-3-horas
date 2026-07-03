@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ task.title }} - Gestión de Tareas{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <h2 class="card-title">
+            {{ task.title }}
+            {% if task.important %}<span class="badge bg-warning text-dark">Importante</span>{% endif %}
+            {% if task.completed %}<span class="badge bg-success">Completada</span>{% endif %}
+        </h2>
+        <p class="card-text">{{ task.description }}</p>
+        <p class="card-text"><small class="text-muted">Creada el {{ task.created_at|date:"d/m/Y H:i" }}</small></p>
+
+        <div class="d-flex gap-2 mt-3">
+            <a href="{% url 'tasks:task_update' task.pk %}" class="btn btn-secondary">Update</a>
+
+            {% if not task.completed %}
+                <form method="post" action="{% url 'tasks:task_complete' task.pk %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-success">Complete</button>
+                </form>
+            {% endif %}
+
+            <a href="{% url 'tasks:task_delete' task.pk %}" class="btn btn-danger">Delete</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

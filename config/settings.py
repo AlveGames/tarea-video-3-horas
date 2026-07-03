@@ -38,6 +38,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'empleados',
+    'tasks',
 ]
 
 MIDDLEWARE = [
@@ -116,3 +117,11 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
 STATIC_URL = 'static/'
+
+
+# Authentication
+# https://docs.djangoproject.com/en/6.0/topics/auth/default/
+
+LOGIN_URL = 'tasks:login'
+LOGIN_REDIRECT_URL = 'tasks:tasks_pending'
+LOGOUT_REDIRECT_URL = 'tasks:home'
